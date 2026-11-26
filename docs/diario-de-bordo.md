@@ -75,6 +75,12 @@ Registro das decisões, aprendizados, dificuldades e soluções da Atividade A05
 * **Cuidados:** se o envio falhar ou a internet cair, aparece um aviso e os dados digitados não são apagados. Se o JavaScript não carregar, o próprio formulário HTML envia para o Web3Forms. O texto acima do formulário avisa que os dados são enviados por e-mail pelo Web3Forms (LGPD).
 * **Testes:** 4 de 4 aprovados com o envio simulado (dados corretos enviados com a chave certa, falha do serviço, sem internet e mensagem curta ainda bloqueada); W3C sem erros no `contato.html`. O teste com envio real fica a cargo da equipe, conferindo a chegada do e-mail.
 
+### 26/11/2026 - Vídeo do YouTube trocado por um sobre energias renováveis
+* **Decisão:** o vídeo de reciclagem da Aula 10 foi trocado por **"ODS #7: Energias renováveis"**, da série IBGE Explica (canal oficial do IBGE, 4 minutos), que combina melhor com o tema do site (energia limpa) e com o ODS 7 citado na apresentação.
+* **Antes de usar:** foi conferido que o vídeo permite incorporação em outros sites e que tem legendas automáticas em português (botão CC).
+* **Como foi feito:** em `midia.html` mudaram o título, a descrição, o endereço do iframe (`youtube-nocookie.com/embed/Qi5EQ_n0DNo`), o `title` e o link da fonte. O botão passou a se chamar `btn-video-energia` e o aviso diz "Você assistiu ao vídeo sobre energias renováveis! Apoie a EcoLógica." A atividade da Aula 10 (iframe + botão com `addEventListener`) continua igual.
+* **Testes:** 4 de 4 (vídeo carregado, clique, Enter e celular sem rolagem lateral); W3C sem erros.
+
 ### 26/11/2026 - Logotipos do alto contraste e espera do envio
 * **Logotipos:** dois logotipos novos com fundo preto em `img/`: `logo-contraste.png` (verde) para o alto contraste e `logo-daltonico-contraste.png` (azul) para o alto contraste junto com o modo daltônico. As imagens originais (cerca de 1 MB cada) foram reduzidas para 500 × 500 px (cerca de 185 KB), o mesmo tamanho do `logo.png`. A função `atualizarLogo()` do `script.js` troca o `src` do logotipo sempre que um dos dois botões é clicado e quando a página abre. No alto contraste, o filtro azul do modo daltônico é desligado, porque a versão azul já vem pronta.
 * **Dificuldade:** no envio real, o formulário ficava parado em "Enviando sua solicitação...". Um teste mostrou que o FormSubmit pode levar mais de 30 segundos para responder.

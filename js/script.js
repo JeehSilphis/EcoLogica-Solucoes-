@@ -434,12 +434,12 @@ if (formulario && statusFormulario) {
 }
 
 // ==========================================
-// 7. BOTÃO ABAIXO DO VÍDEO SOBRE RECICLAGEM (midia.html)
+// 7. BOTÃO ABAIXO DO VÍDEO SOBRE ENERGIAS RENOVÁVEIS (midia.html)
 // ==========================================
-const btnVideoReciclagem = document.getElementById("btn-video-reciclagem");
+const btnVideoEnergia = document.getElementById("btn-video-energia");
 
-if (btnVideoReciclagem) {
-    btnVideoReciclagem.addEventListener("click", () => {
-        alert("Você assistiu ao vídeo sobre reciclagem! Apoie a EcoLógica.");
+if (btnVideoEnergia) {
+    btnVideoEnergia.addEventListener("click", () => {
+        alert("Você assistiu ao vídeo sobre energias renováveis! Apoie a EcoLógica.");
     });
 }

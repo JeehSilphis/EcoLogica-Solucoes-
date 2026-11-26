@@ -92,8 +92,8 @@ Ao enviar com erro, os campos inválidos ficam com borda amarela e aparece o avi
 | Vídeo toca com poster | ✅ carregou no site publicado (12/11) |
 | Podcast toca | ✅ carregou no site publicado (12/11) |
 | Mapa aparece | ✅ |
-| Vídeo do YouTube sobre reciclagem (iframe, Aula 10) | ✅ `midia-video-reciclagem.png`: vídeo "Coleta Seletiva - Momento Ambiental" carregado no site publicado, ocupando a largura do conteúdo também no celular (375 px, sem rolagem lateral) |
-| Botão "Já assisti ao vídeo" (addEventListener) | ✅ o clique e o Enter pelo teclado mostram o aviso "Você assistiu ao vídeo sobre reciclagem! Apoie a EcoLógica." (testado em 20/11/2026) |
+| Vídeo do YouTube sobre energias renováveis (iframe, Aula 10; trocado em 26/11) | ✅ `midia-video-energia.png`: vídeo "ODS #7: Energias renováveis - IBGE Explica" carregado, com `title` no iframe e proporção 16:9; no celular (375 px) ocupa a largura do conteúdo, sem rolagem lateral |
+| Botão "Já assisti ao vídeo" (addEventListener) | ✅ o clique e o Enter pelo teclado mostram o aviso "Você assistiu ao vídeo sobre energias renováveis! Apoie a EcoLógica." (testado em 26/11/2026) |
 | Legenda do vídeo institucional (`<track>`, 26/11) | ✅ as 2 falas da legenda em português carregaram (`assets/legenda-video.vtt`) |
 | Transcrições do vídeo e do podcast (26/11) | ✅ `midia-transcricao-video.png` e `midia-transcricao-podcast.png`: abrem com clique e com Enter; podcast com 22 parágrafos marcados por minuto; celular sem rolagem lateral com as transcrições abertas |
 | Todas as imagens da galeria aparecem | ✅ todas respondem 200 |
