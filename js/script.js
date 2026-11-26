@@ -263,13 +263,49 @@ if (formulario && statusFormulario) {
             return;
         }
 
-        const nome = document.getElementById("nome").value.trim().split(" ")[0];
-        statusFormulario.textContent =
-            "Obrigado, " + nome + "! Sua solicitação foi validada e registrada. " +
-            "Entraremos em contato em até 2 dias úteis. (Site acadêmico: os dados não são enviados a um servidor.)";
-        statusFormulario.classList.add("sucesso");
-        formulario.reset();
+        enviarPorEmail();
     });
+
+    // Envia os dados validados para o e-mail da equipe pelo serviço Web3Forms
+    async function enviarPorEmail() {
+        const botaoEnviar = formulario.querySelector('button[type="submit"]');
+        const nome = document.getElementById("nome").value.trim().split(" ")[0];
+        const dados = new FormData(formulario);
+
+        // Manda o nome do serviço escolhido (ex.: "Energia solar") em vez do código interno
+        const campoServico = document.getElementById("servico");
+        if (campoServico) {
+            dados.set("servico", campoServico.options[campoServico.selectedIndex].text);
+        }
+
+        botaoEnviar.disabled = true;
+        statusFormulario.textContent = "Enviando sua solicitação...";
+
+        try {
+            const resposta = await fetch(formulario.action, {
+                method: "POST",
+                headers: { Accept: "application/json" },
+                body: dados
+            });
+            const resultado = await resposta.json();
+
+            if (!resposta.ok || !resultado.success) {
+                throw new Error(resultado.message || "Falha no envio");
+            }
+
+            statusFormulario.textContent =
+                "Obrigado, " + nome + "! Sua solicitação foi enviada para a equipe da EcoLógica. " +
+                "Entraremos em contato em até 2 dias úteis.";
+            statusFormulario.classList.add("sucesso");
+            formulario.reset();
+        } catch (erro) {
+            statusFormulario.textContent =
+                "Não foi possível enviar agora. Verifique sua internet e tente de novo em alguns minutos.";
+            statusFormulario.classList.add("erro");
+        } finally {
+            botaoEnviar.disabled = false;
+        }
+    }
 }
 
 // ==========================================

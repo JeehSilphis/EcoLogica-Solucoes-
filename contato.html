@@ -72,8 +72,14 @@
             </article>
 
             <h2>Solicite uma visita técnica</h2>
-            <p>Campos marcados com * são obrigatórios.</p>
-            <form id="form-contato" action="#" method="post">
+            <p>Campos marcados com * são obrigatórios. As informações são enviadas por e-mail à equipe da EcoLógica pelo serviço Web3Forms.</p>
+            <form id="form-contato" action="https://api.web3forms.com/submit" method="post">
+                <!-- Envio por e-mail (Web3Forms): a chave pública identifica o formulário da EcoLógica -->
+                <input type="hidden" name="access_key" value="a59a97b3-52cf-46a2-a98a-4e39c8fbb92f">
+                <input type="hidden" name="subject" value="Novo contato pelo site EcoLógica">
+                <input type="hidden" name="from_name" value="Site EcoLógica Soluções">
+                <!-- Campo invisível contra robôs de spam: pessoas não o veem nem o preenchem -->
+                <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
                 <div class="campo">
                     <label for="nome">Nome completo *</label>
                     <input type="text" id="nome" name="nome" required minlength="3" maxlength="80"

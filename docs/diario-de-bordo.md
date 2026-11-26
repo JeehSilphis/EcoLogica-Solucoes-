@@ -68,6 +68,13 @@ Registro das decisões, aprendizados, dificuldades e soluções da Atividade A05
 * **Dificuldade:** num dos testes automáticos, o player parecia não carregar. **Solução:** o print mostrou que ele carregava normalmente; o teste é que procurava o player no lugar errado, porque o Chrome abre o YouTube num processo separado.
 * **Testes:** 4 de 4 aprovados no site publicado (vídeo carregado, clique, tecla Enter e celular sem rolagem lateral); W3C sem erros.
 
+### 26/11/2026 - Formulário enviado para o e-mail da equipe (Web3Forms)
+* **Motivo:** nas apresentações, o professor cobrou que as informações do formulário cheguem de verdade a um e-mail.
+* **Decisão:** como o site é estático (sem servidor próprio), foi usado o serviço gratuito **Web3Forms** (250 envios por mês). Ele recebe os dados e envia para o e-mail cadastrado, sem mostrar esse e-mail no código do site. A chave de acesso no HTML é pública por natureza: ela só permite mandar mensagens para esse formulário.
+* **Como foi feito:** o `<form>` passou a apontar para `https://api.web3forms.com/submit`, com campos ocultos para a chave, o assunto e o remetente, e um campo invisível contra robôs de spam (`botcheck`). No `script.js`, depois de todas as validações (HTML5 e mensagem com 10 caracteres), a função `enviarPorEmail()` manda os dados com `fetch` e `FormData`, mostra "Enviando...", desativa o botão durante o envio e exibe sucesso ou erro. O serviço escolhido vai com o nome por extenso (ex.: "Energia solar").
+* **Cuidados:** se o envio falhar ou a internet cair, aparece um aviso e os dados digitados não são apagados. Se o JavaScript não carregar, o próprio formulário HTML envia para o Web3Forms. O texto acima do formulário avisa que os dados são enviados por e-mail pelo Web3Forms (LGPD).
+* **Testes:** 4 de 4 aprovados com o envio simulado (dados corretos enviados com a chave certa, falha do serviço, sem internet e mensagem curta ainda bloqueada); W3C sem erros no `contato.html`. O teste com envio real fica a cargo da equipe, conferindo a chegada do e-mail.
+
 ---
 
 ## Uso de Inteligência Artificial no projeto
