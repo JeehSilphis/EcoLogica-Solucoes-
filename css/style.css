@@ -724,11 +724,10 @@ body.alto-contraste .btn-acessibilidade[aria-pressed="true"] {
     color: #000000 !important;
 }
 
-/* Logotipo sobre fundo branco para continuar legível */
-body.alto-contraste .logo {
-    display: inline-block;
-    background-color: #ffffff !important;
-    border-radius: 8px;
+/* Logotipo próprio do alto contraste (fundo preto), trocado pelo script.js.
+   O filtro do modo daltônico é desligado: a versão azul já vem pronta. */
+body.alto-contraste .img-logo {
+    filter: none !important;
 }
 
 /* Avisos de erro em amarelo */

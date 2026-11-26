@@ -79,6 +79,7 @@ if (btnDaltonismo) {
         const ativo = document.body.classList.toggle("modo-daltonismo");
         btnDaltonismo.setAttribute("aria-pressed", String(ativo));
         salvarPreferencia("modo-daltonismo", ativo ? "ativo" : "inativo");
+        atualizarLogo();
     });
 }
 
@@ -101,8 +102,35 @@ if (btnContraste) {
         const ativo = document.body.classList.toggle("alto-contraste");
         btnContraste.setAttribute("aria-pressed", String(ativo));
         salvarPreferencia("alto-contraste", ativo ? "ativo" : "inativo");
+        atualizarLogo();
     });
 }
+
+// Logotipo de acordo com o modo: verde (normal), fundo preto (alto contraste)
+// e azul com fundo preto (alto contraste + daltonismo). No modo só daltônico,
+// o CSS deixa o logotipo azul com um filtro.
+function atualizarLogo() {
+    const logo = document.querySelector(".img-logo");
+    if (!logo) {
+        return;
+    }
+
+    const contraste = document.body.classList.contains("alto-contraste");
+    const daltonico = document.body.classList.contains("modo-daltonismo");
+    let arquivo = "img/logo.png";
+
+    if (contraste && daltonico) {
+        arquivo = "img/logo-daltonico-contraste.png";
+    } else if (contraste) {
+        arquivo = "img/logo-contraste.png";
+    }
+
+    if (logo.getAttribute("src") !== arquivo) {
+        logo.setAttribute("src", arquivo);
+    }
+}
+
+atualizarLogo();
 
 // ==========================================
 // 3. ANO ATUAL NO RODAPÉ
@@ -367,7 +395,11 @@ if (formulario && statusFormulario) {
         }
 
         botaoEnviar.disabled = true;
-        statusFormulario.textContent = "Enviando sua solicitação...";
+        statusFormulario.textContent = "Enviando sua solicitação... Isso pode levar até 1 minuto, não feche a página.";
+
+        // O FormSubmit às vezes demora mais de 30 segundos; depois de 90 segundos o envio é cancelado
+        const controle = new AbortController();
+        const limite = setTimeout(() => controle.abort(), 90000);
 
         try {
             // Versão "ajax" do endereço: o FormSubmit responde em JSON e a página não é trocada
@@ -375,7 +407,8 @@ if (formulario && statusFormulario) {
             const resposta = await fetch(enderecoAjax, {
                 method: "POST",
                 headers: { Accept: "application/json" },
-                body: dados
+                body: dados,
+                signal: controle.signal
             });
             const resultado = await resposta.json();
 
@@ -394,6 +427,7 @@ if (formulario && statusFormulario) {
                 "Não foi possível enviar agora. Verifique sua internet e tente de novo em alguns minutos.";
             statusFormulario.classList.add("erro");
         } finally {
+            clearTimeout(limite);
             botaoEnviar.disabled = false;
         }
     }
