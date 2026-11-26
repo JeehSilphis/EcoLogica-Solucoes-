@@ -114,7 +114,7 @@ Ao enviar com erro, os campos inválidos ficam com borda amarela e aparece o avi
 | Domínio digitado errado (`maria@gmial.com`) | Aviso em vermelho: domínio não recebe e-mails | ✅ "O domínio "gmial.com" não existe ou não recebe e-mails. Confira se digitou certo." |
 | Domínio inventado | Aviso em vermelho | ✅ |
 | Domínios reais (`gmail.com`, `fatec.sp.gov.br`) | Aceitos e enviados | ✅ |
-| Envio para o e-mail da equipe (FormSubmit, envio simulado; o Web3Forms foi trocado porque bloqueia endereços .railway.app) | Dados enviados com a chave do formulário; falha ou falta de internet mostram aviso sem apagar os dados | ✅ 4 de 4 |
+| Envio para o e-mail da equipe (FormSubmit, envio simulado; o Web3Forms foi trocado porque bloqueia endereços .railway.app) | Dados enviados ao FormSubmit com o assunto e o campo contra robôs; falha ou falta de internet mostram aviso sem apagar os dados | ✅ 4 de 4 |
 | Botão de alto contraste | Fundo preto, texto branco, links amarelos; `aria-pressed`; escolha mantida nas outras páginas | ✅ `alto-contraste-home.png`, `alto-contraste-formulario.png`, `alto-contraste-celular.png` |
 | W3C | 0 erros | ✅ 10 páginas e 2 arquivos CSS (validador Nu, 26/11/2026) |
 

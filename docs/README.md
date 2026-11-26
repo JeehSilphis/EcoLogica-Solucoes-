@@ -40,16 +40,16 @@ Site institucional de uma empresa fictícia de consultoria em **energia sustent�
 | 4 | `impacto.html` | Tabelas de resultados e dados públicos com fontes |
 | 5 | `acessibilidade.html` | Medidas de inclusão para PCD (site e prédios) |
 | 6 | `galeria.html` | Imagens com legendas e fontes |
-| 7 | `midia.html` | Vídeo, áudio (podcast) e mapa (iframe) |
+| 7 | `midia.html` | Vídeo com legenda, vídeo do YouTube, podcast com transcrição e mapa (iframe) |
 | 8 | `noticias.html` | Notícias com "leia mais" (details/summary) |
-| 9 | `contato.html` | Dados fictícios, formulário validado e equipe |
+| 9 | `contato.html` | Dados fictícios, formulário validado e enviado por e-mail (FormSubmit) e equipe |
 | 10 | `orcamento_hospedagem.html` | Comparativo de 3 hospedagens e 3 domínios |
 
 ## 🛠️ Tecnologias
 
 * **HTML5** semântico (`header`, `nav`, `main`, `section`, `article`, `footer`, `figure`, `details`).
 * **CSS3** com variáveis, Grid, Flexbox e Media Queries (celular, tablet e desktop).
-* **JavaScript** puro: menu para celular, modo daltônico, leitura em voz (Web Speech API), aumento de texto e validação extra do formulário.
+* **JavaScript** puro: menu para celular, modo daltônico, alto contraste, leitura em voz (Web Speech API), aumento de texto, validação extra do formulário (mensagem com 10 caracteres e e-mail com domínio real) e envio dos dados por e-mail (FormSubmit).
 * **Git + GitHub** para versionamento e **Railway** para hospedagem (servidor estático `serve`, Node.js).
 * Editor: Visual Studio Code.
 
