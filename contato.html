@@ -29,6 +29,7 @@
                 <button type="button" id="btn-daltonismo" class="btn-acessibilidade" aria-pressed="false">Daltônicos, clique aqui para ajuste de cores</button>
                 <button type="button" id="btn-leitor" class="btn-acessibilidade" aria-pressed="false">🔊 Clique aqui para ouvir a página</button>
                 <button type="button" id="btn-zoom" class="btn-acessibilidade" aria-pressed="false">+ Clique aqui para aumentar o tamanho do texto</button>
+                <button type="button" id="btn-contraste" class="btn-acessibilidade" aria-pressed="false">◐ Clique aqui para alto contraste</button>
             </div>
 
             <!-- Botão do menu no celular -->
@@ -89,8 +90,10 @@
                 <div class="campo">
                     <label for="email">E-mail corporativo *</label>
                     <input type="email" id="email" name="email" required autocomplete="email"
-                           aria-describedby="ajuda-email">
-                    <small id="ajuda-email" class="ajuda">Exemplo: nome@empresa.com.br</small>
+                           pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}"
+                           aria-describedby="ajuda-email erro-email">
+                    <small id="ajuda-email" class="ajuda">E-mail completo, com domínio real. Exemplo: nome@empresa.com.br</small>
+                    <span id="erro-email" class="erro-campo" role="alert"></span>
                 </div>
                 <div class="campo">
                     <label for="telefone">Telefone com DDD *</label>

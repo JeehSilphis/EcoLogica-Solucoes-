@@ -94,6 +94,8 @@ Ao enviar com erro, os campos inválidos ficam com borda amarela e aparece o avi
 | Mapa aparece | ✅ |
 | Vídeo do YouTube sobre reciclagem (iframe, Aula 10) | ✅ `midia-video-reciclagem.png`: vídeo "Coleta Seletiva - Momento Ambiental" carregado no site publicado, ocupando a largura do conteúdo também no celular (375 px, sem rolagem lateral) |
 | Botão "Já assisti ao vídeo" (addEventListener) | ✅ o clique e o Enter pelo teclado mostram o aviso "Você assistiu ao vídeo sobre reciclagem! Apoie a EcoLógica." (testado em 20/11/2026) |
+| Legenda do vídeo institucional (`<track>`, 26/11) | ✅ as 2 falas da legenda em português carregaram (`assets/legenda-video.vtt`) |
+| Transcrições do vídeo e do podcast (26/11) | ✅ `midia-transcricao-video.png` e `midia-transcricao-podcast.png`: abrem com clique e com Enter; podcast com 22 parágrafos marcados por minuto; celular sem rolagem lateral com as transcrições abertas |
 | Todas as imagens da galeria aparecem | ✅ todas respondem 200 |
 | Todos os 10 itens do menu abrem sem erro 404 | ✅ |
 | Endereço começa com https:// (cadeado) | ✅ http redireciona para https |
@@ -103,3 +105,16 @@ Ao enviar com erro, os campos inválidos ficam com borda amarela e aparece o avi
 | Item | Print |
 |---|---|
 | Serviço Online, deploy ACTIVE, "Deployment successful" e domínio público ecologica.up.railway.app (15/11/2026) | ✅ `railway-deploy-ativo.png` |
+
+## 8. Itens cobrados nas apresentações (26/11/2026)
+
+| Teste | Resultado esperado | Resultado |
+|---|---|---|
+| E-mail sem domínio completo (`maria@empresa`) | Bloqueado pelo `pattern` | ✅ |
+| Domínio digitado errado (`maria@gmial.com`) | Aviso em vermelho: domínio não recebe e-mails | ✅ "O domínio "gmial.com" não existe ou não recebe e-mails. Confira se digitou certo." |
+| Domínio inventado | Aviso em vermelho | ✅ |
+| Domínios reais (`gmail.com`, `fatec.sp.gov.br`) | Aceitos e enviados | ✅ |
+| Envio para o e-mail da equipe (Web3Forms, envio simulado) | Dados enviados com a chave do formulário; falha ou falta de internet mostram aviso sem apagar os dados | ✅ 4 de 4 |
+| Botão de alto contraste | Fundo preto, texto branco, links amarelos; `aria-pressed`; escolha mantida nas outras páginas | ✅ `alto-contraste-home.png`, `alto-contraste-formulario.png`, `alto-contraste-celular.png` |
+| W3C | 0 erros | ✅ 10 páginas e 2 arquivos CSS (validador Nu, 26/11/2026) |
+

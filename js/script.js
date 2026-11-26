@@ -83,6 +83,28 @@ if (btnDaltonismo) {
 }
 
 // ==========================================
+// 2B. ALTO CONTRASTE (fundo preto, texto branco e links amarelos)
+// ==========================================
+const btnContraste = document.getElementById("btn-contraste");
+
+if (lerPreferencia("alto-contraste") === "ativo") {
+    document.body.classList.add("alto-contraste");
+}
+
+if (btnContraste) {
+    btnContraste.setAttribute(
+        "aria-pressed",
+        String(document.body.classList.contains("alto-contraste"))
+    );
+
+    btnContraste.addEventListener("click", () => {
+        const ativo = document.body.classList.toggle("alto-contraste");
+        btnContraste.setAttribute("aria-pressed", String(ativo));
+        salvarPreferencia("alto-contraste", ativo ? "ativo" : "inativo");
+    });
+}
+
+// ==========================================
 // 3. ANO ATUAL NO RODAPÉ
 // ==========================================
 const anoAtual = document.getElementById("ano-atual");
@@ -186,7 +208,7 @@ if (formulario && statusFormulario) {
     // Mensagens de erro em português e mais claras
     const mensagens = {
         nome: "Digite seu nome completo usando apenas letras (mínimo de 3).",
-        email: "Digite um e-mail válido, por exemplo: nome@empresa.com.br.",
+        email: "Digite um e-mail completo, com o domínio, por exemplo: nome@empresa.com.br.",
         telefone: "Digite o telefone com DDD, apenas números (10 ou 11 dígitos).",
         data: "Escolha uma data a partir de hoje.",
         funcionarios: "Informe um número de funcionários a partir de 1.",
@@ -245,7 +267,55 @@ if (formulario && statusFormulario) {
         });
     }
 
-    formulario.addEventListener("submit", (evento) => {
+    // E-mail: o domínio (parte depois do @) precisa existir e receber e-mails.
+    // A consulta é feita no DNS público do Google; só o domínio é enviado, nunca o e-mail inteiro.
+    const campoEmail = document.getElementById("email");
+    const erroEmail = document.getElementById("erro-email");
+    const dominiosConferidos = {};
+
+    async function dominioRecebeEmail(dominio) {
+        if (dominio in dominiosConferidos) {
+            return dominiosConferidos[dominio];
+        }
+
+        const controle = new AbortController();
+        const limite = setTimeout(() => controle.abort(), 4000); // espera no máximo 4 segundos
+
+        try {
+            const resposta = await fetch(
+                "https://dns.google/resolve?name=" + encodeURIComponent(dominio) + "&type=MX",
+                { signal: controle.signal }
+            );
+            const dns = await resposta.json();
+
+            // Status 0 = domínio encontrado; registro MX (tipo 15) = servidor que recebe e-mails
+            const recebe = dns.Status === 0 && Array.isArray(dns.Answer) &&
+                dns.Answer.some((registro) => registro.type === 15 && !/^0 \.?$/.test(registro.data));
+
+            dominiosConferidos[dominio] = recebe;
+            return recebe;
+        } catch (erro) {
+            return true; // sem internet ou consulta fora do ar: não impede o envio
+        } finally {
+            clearTimeout(limite);
+        }
+    }
+
+    function mostrarErroEmail(texto) {
+        erroEmail.innerText = texto;
+        campoEmail.classList.toggle("campo-erro", texto !== "");
+        if (texto) {
+            campoEmail.setAttribute("aria-invalid", "true");
+        } else {
+            campoEmail.removeAttribute("aria-invalid");
+        }
+    }
+
+    if (campoEmail && erroEmail) {
+        campoEmail.addEventListener("input", () => mostrarErroEmail(""));
+    }
+
+    formulario.addEventListener("submit", async (evento) => {
         evento.preventDefault(); // impede o envio enquanto o formulário é validado
         statusFormulario.className = "status-formulario";
 
@@ -261,6 +331,24 @@ if (formulario && statusFormulario) {
             statusFormulario.classList.add("erro");
             campoMensagem.focus();
             return;
+        }
+
+        if (campoEmail && erroEmail) {
+            const botaoEnviar = formulario.querySelector('button[type="submit"]');
+            const dominio = campoEmail.value.trim().split("@").pop().toLowerCase();
+
+            botaoEnviar.disabled = true;
+            statusFormulario.textContent = "Conferindo o e-mail...";
+            const recebe = await dominioRecebeEmail(dominio);
+            botaoEnviar.disabled = false;
+
+            if (!recebe) {
+                mostrarErroEmail("O domínio \"" + dominio + "\" não existe ou não recebe e-mails. Confira se digitou certo.");
+                statusFormulario.textContent = "Há campos com erro. Corrija o e-mail e envie novamente.";
+                statusFormulario.classList.add("erro");
+                campoEmail.focus();
+                return;
+            }
         }
 
         enviarPorEmail();

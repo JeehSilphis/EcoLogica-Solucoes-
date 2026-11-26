@@ -75,6 +75,13 @@ Registro das decisões, aprendizados, dificuldades e soluções da Atividade A05
 * **Cuidados:** se o envio falhar ou a internet cair, aparece um aviso e os dados digitados não são apagados. Se o JavaScript não carregar, o próprio formulário HTML envia para o Web3Forms. O texto acima do formulário avisa que os dados são enviados por e-mail pelo Web3Forms (LGPD).
 * **Testes:** 4 de 4 aprovados com o envio simulado (dados corretos enviados com a chave certa, falha do serviço, sem internet e mensagem curta ainda bloqueada); W3C sem erros no `contato.html`. O teste com envio real fica a cargo da equipe, conferindo a chegada do e-mail.
 
+### 26/11/2026 - E-mail com domínio real, alto contraste e transcrições
+Itens cobrados pelo professor nas apresentações.
+* **E-mail com domínio real e completo:** o campo ganhou um `pattern` que exige o domínio completo (`nome@empresa.com.br`; `maria@empresa` deixa de ser aceito). No envio, o JavaScript consulta o DNS público do Google (`dns.google/resolve`, registro MX) para saber se o domínio existe e recebe e-mails. Domínios inventados ou digitados errado, como `gmial.com`, mostram um aviso em vermelho abaixo do campo. Só o domínio é consultado, nunca o e-mail inteiro. A consulta tem limite de 4 segundos e, sem internet, não trava o formulário. **Limite conhecido:** a consulta confirma o domínio, não a caixa de e-mail; isso exigiria mandar um e-mail de confirmação.
+* **Alto contraste:** novo botão "◐ Clique aqui para alto contraste" no cabeçalho das 10 páginas. Ele coloca a classe `alto-contraste` no `body`: fundo preto, texto branco, links amarelos sublinhados e bordas brancas (contraste acima de 19:1). O logotipo ganha um fundo branco para continuar legível. Usa `aria-pressed` e fica salvo no `localStorage`, como o modo daltônico.
+* **Transcrições (WCAG 1.2.1 e 1.2.2):** a página de mídia ganhou "Clique para ler a transcrição" (com `details`/`summary`) no vídeo institucional e no podcast, e o vídeo ganhou legenda em português (`<track>` com o arquivo `assets/legenda-video.vtt`). As transcrições foram geradas com reconhecimento de voz (Whisper) e revisadas. Para o vídeo do YouTube, a página explica como ativar as legendas automáticas em português do próprio YouTube.
+* **Testes:** validação do e-mail 9 de 9 (domínio incompleto, `gmial.com`, domínio inventado, gmail.com e fatec.sp.gov.br); alto contraste conferido em computador e celular, mantido ao trocar de página; W3C sem erros nas 10 páginas e nos 2 CSS.
+
 ---
 
 ## Uso de Inteligência Artificial no projeto

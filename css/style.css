@@ -681,3 +681,58 @@ body.modo-daltonismo .cartao {
         padding: 1.5rem;
     }
 }
+
+/* ========================================
+   ALTO CONTRASTE (botão "Clique aqui para alto contraste")
+   Fundo preto, texto branco e links amarelos: contraste acima de 19:1
+======================================== */
+body.alto-contraste {
+    --foco: #00e5ff;
+    background: #000000 !important;
+    color: #ffffff;
+}
+
+body.alto-contraste *:not(img):not(video):not(audio):not(iframe) {
+    background-color: #000000 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+}
+
+body.alto-contraste a,
+body.alto-contraste summary {
+    color: #ffff00 !important;
+    text-decoration: underline;
+}
+
+body.alto-contraste button,
+body.alto-contraste input,
+body.alto-contraste select,
+body.alto-contraste textarea,
+body.alto-contraste table,
+body.alto-contraste th,
+body.alto-contraste td {
+    border: 2px solid #ffffff !important;
+}
+
+/* Página atual no menu e botões ligados: amarelo com texto preto */
+body.alto-contraste .menu-container ul a[aria-current="page"],
+body.alto-contraste .btn-acessibilidade[aria-pressed="true"] {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+}
+
+/* Logotipo sobre fundo branco para continuar legível */
+body.alto-contraste .logo {
+    display: inline-block;
+    background-color: #ffffff !important;
+    border-radius: 8px;
+}
+
+/* Avisos de erro em amarelo */
+body.alto-contraste .erro-campo,
+body.alto-contraste .status-formulario.erro {
+    color: #ffff00 !important;
+}
