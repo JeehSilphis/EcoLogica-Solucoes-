@@ -75,6 +75,12 @@ Registro das decisões, aprendizados, dificuldades e soluções da Atividade A05
 * **Cuidados:** se o envio falhar ou a internet cair, aparece um aviso e os dados digitados não são apagados. Se o JavaScript não carregar, o próprio formulário HTML envia para o Web3Forms. O texto acima do formulário avisa que os dados são enviados por e-mail pelo Web3Forms (LGPD).
 * **Testes:** 4 de 4 aprovados com o envio simulado (dados corretos enviados com a chave certa, falha do serviço, sem internet e mensagem curta ainda bloqueada); W3C sem erros no `contato.html`. O teste com envio real fica a cargo da equipe, conferindo a chegada do e-mail.
 
+### 26/11/2026 - Troca do Web3Forms pelo FormSubmit
+* **Dificuldade:** no primeiro envio real, o formulário mostrou "Não foi possível enviar agora". Um teste direto no site publicado mostrou a resposta do Web3Forms: *"Form submissions from this domain TLD is blocked"*. O serviço bloqueia formulários de endereços `.railway.app`, muito usados para spam.
+* **Solução:** troca para o **FormSubmit** (gratuito, sem limite de envios e sem conta). O `<form>` aponta para `https://formsubmit.co/<e-mail da equipe>`, e o JavaScript envia pela versão `ajax` desse endereço, que responde em JSON. Campos ocultos: `_subject` (assunto do e-mail), `_template` (dados em tabela), `_captcha` e `_honey` (campo invisível contra robôs). Todas as validações continuam iguais.
+* **Ativação:** no primeiro envio, o FormSubmit manda um e-mail de ativação para a equipe ("Activate Form"); depois disso, os envios chegam normalmente. Depois da ativação, o e-mail no código pode ser trocado pelo código aleatório que o FormSubmit envia, para o endereço não ficar visível.
+* **Testes:** 9 de 9 aprovados com o envio simulado; W3C sem erros.
+
 ### 26/11/2026 - E-mail com domínio real, alto contraste e transcrições
 Itens cobrados pelo professor nas apresentações.
 * **E-mail com domínio real e completo:** o campo ganhou um `pattern` que exige o domínio completo (`nome@empresa.com.br`; `maria@empresa` deixa de ser aceito). No envio, o JavaScript consulta o DNS público do Google (`dns.google/resolve`, registro MX) para saber se o domínio existe e recebe e-mails. Domínios inventados ou digitados errado, como `gmial.com`, mostram um aviso em vermelho abaixo do campo. Só o domínio é consultado, nunca o e-mail inteiro. A consulta tem limite de 4 segundos e, sem internet, não trava o formulário. **Limite conhecido:** a consulta confirma o domínio, não a caixa de e-mail; isso exigiria mandar um e-mail de confirmação.

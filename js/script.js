@@ -354,7 +354,7 @@ if (formulario && statusFormulario) {
         enviarPorEmail();
     });
 
-    // Envia os dados validados para o e-mail da equipe pelo serviço Web3Forms
+    // Envia os dados validados para o e-mail da equipe pelo serviço FormSubmit
     async function enviarPorEmail() {
         const botaoEnviar = formulario.querySelector('button[type="submit"]');
         const nome = document.getElementById("nome").value.trim().split(" ")[0];
@@ -370,14 +370,17 @@ if (formulario && statusFormulario) {
         statusFormulario.textContent = "Enviando sua solicitação...";
 
         try {
-            const resposta = await fetch(formulario.action, {
+            // Versão "ajax" do endereço: o FormSubmit responde em JSON e a página não é trocada
+            const enderecoAjax = formulario.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+            const resposta = await fetch(enderecoAjax, {
                 method: "POST",
                 headers: { Accept: "application/json" },
                 body: dados
             });
             const resultado = await resposta.json();
 
-            if (!resposta.ok || !resultado.success) {
+            // O FormSubmit devolve success como texto ("true" ou "false")
+            if (!resposta.ok || String(resultado.success) !== "true") {
                 throw new Error(resultado.message || "Falha no envio");
             }
 
